@@ -1,8 +1,11 @@
 # Build / PyInstaller artifacts
 build/
+build_slim/
 dist/
+dist_slim/
 TimeClock/
 *.spec
+!TimeClock.spec
 *.zip
 
 # Python caches

@@ -36,12 +36,7 @@ python main_i18n.py
 ### Build with PyInstaller / 打包为可执行程序
 
 ```bat
-python -m PyInstaller --noconfirm --clean --noconsole --onedir ^
-  --name TimeClock ^
-  --collect-data tzdata ^
-  --collect-all holidays ^
-  --collect-all chinese_calendar ^
-  main_i18n.py
+python -m PyInstaller --noconfirm --clean TimeClock.spec
 ```
 
 ---
