@@ -1,0 +1,20 @@
+# Build / PyInstaller artifacts
+build/
+dist/
+TimeClock/
+*.spec
+*.zip
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
