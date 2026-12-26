@@ -24,10 +24,9 @@ excludes = [
     "pytest",
     "IPython",
     "jedi",
-    # Unused PIL plugins / heavy native codecs
+    # Unused PIL plugins / heavy native codecs (keep PIL.ImageFont.py for ImageDraw import)
     "PIL.AvifImagePlugin",
     "PIL.WebPImagePlugin",
-    "PIL.ImageFont",
     "PIL.ImageCms",
     "PIL.ImageFilter",
     "PIL.ImageMorph",
@@ -50,11 +49,10 @@ excludes = [
     "PIL.BmpImagePlugin",
     "PIL.IcoImagePlugin",
     "PIL.PngImagePlugin",
-    # Unused stdlib modules (offline desktop clock)
+    # Unused stdlib modules (offline desktop clock; keep email/urllib/decimal/compression for holidays)
     "ssl",
     "_ssl",
     "http",
-    "urllib",
     "ftplib",
     "smtplib",
     "imaplib",
@@ -71,8 +69,6 @@ excludes = [
     "pdb",
     "bdb",
     "cmd",
-    "code",
-    "codeop",
     "venv",
     "ensurepip",
     "pip",
@@ -84,17 +80,9 @@ excludes = [
     "turtledemo",
     "tkinter.test",
     "test",
-    "lzma",
-    "_lzma",
-    "bz2",
-    "_bz2",
-    "tarfile",
-    "decimal",
-    "_decimal",
     "pyexpat",
     "xml",
     "html",
-    "email",
 ]
 
 # Unused native binaries to strip even if discovered indirectly
@@ -109,10 +97,6 @@ _DROP_BINARY_FRAGMENTS = (
     "libcrypto-",
     "_ssl.",
     "_hashlib.",
-    "_zstd.",
-    "_lzma.",
-    "_bz2.",
-    "_decimal.",
     "pyexpat.",
     "_elementtree.",
     "_asyncio.",
@@ -133,7 +117,7 @@ a = Analysis(
     runtime_hooks=[],
     excludes=excludes,
     noarchive=False,
-    optimize=2,
+    optimize=0,
 )
 
 a.binaries = [
